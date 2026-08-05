@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrien & Romain — On fait décoller ta marque. On ne gagne que si tu gagnes.</title>
+<meta name="description" content="Growth operating pour personal brands & créateurs. On construit et on opère ta machine à revenus — offre, acquisition, ventes — de A à Z. Zéro fixe. 100% à la commission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0B;--bg-2:#121214;--bg-3:#17171B;--bg-hi:#1C1C21;
+  --red:#E10600;--red-lt:#FF2A20;--red-deep:#B00500;
+  --red-dim:rgba(225,6,0,.12);--red-glow:rgba(225,6,0,.42);--red-line:rgba(225,6,0,.22);
+  --txt:#F5F5F5;--txt-mid:rgba(245,245,245,.60);--txt-low:rgba(245,245,245,.34);
+  --w08:rgba(255,255,255,.08);--w05:rgba(255,255,255,.05);--w03:rgba(255,255,255,.03);
+  --green:#3ECF8E;
+  --disp:'Sora',-apple-system,sans-serif;--sans:'Inter',-apple-system,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--bounce:cubic-bezier(.34,1.56,.64,1);
+  --r:16px;--r-lg:22px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.ctn{max-width:1080px;margin:0 auto;padding:0 26px;}
+#pcv{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s var(--ease),visibility .9s;}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none;}
+#ld-logo{font-family:var(--disp);font-weight:800;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:-1px;opacity:0;transform:scale(.82);transition:opacity .6s var(--ease),transform .7s var(--bounce);}
+#ld-logo.show{opacity:1;transform:scale(1);}
+#ld-logo .amp{color:var(--red);}
+#ld-tag{margin-top:18px;height:20px;overflow:hidden;position:relative;width:280px;text-align:center;}
+.ld-word{position:absolute;inset:0;font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--txt-low);opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);}
+.ld-word.on{opacity:1;transform:translateY(0);}
+.ld-word.off{opacity:0;transform:translateY(-14px);}
+#ld-bar{margin-top:30px;width:200px;height:2px;background:var(--w08);border-radius:2px;overflow:hidden;}
+#ld-prog{height:100%;width:0;background:linear-gradient(90deg,var(--red-deep),var(--red-lt));border-radius:2px;transition:width 2.2s var(--ease);}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fu{to{opacity:1;transform:translateY(0);}}
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.7);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+@keyframes popIn{0%{transform:scale(.82);opacity:0;}55%{transform:scale(1.06);}100%{transform:scale(1);opacity:1;}}
+@keyframes cPls{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+@keyframes pulsecta{0%,100%{box-shadow:0 0 0 0 rgba(225,6,0,.55);}70%{box-shadow:0 0 0 16px rgba(225,6,0,0);}}
+@keyframes marq{to{transform:translateX(-50%);}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.rv.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.07s;}.d2{transition-delay:.15s;}.d3{transition-delay:.23s;}
+.d4{transition-delay:.31s;}.d5{transition-delay:.39s;}.d6{transition-delay:.47s;}
+
+nav,section,footer{position:relative;z-index:1;}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 0;transition:all .5s var(--ease);border-bottom:1px solid transparent;}
+nav.scrolled{padding:12px 0;background:rgba(10,10,11,.9);backdrop-filter:blur(24px);border-bottom-color:var(--w08);box-shadow:0 4px 40px rgba(0,0,0,.6);}
+.nav-in{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:var(--disp);font-weight:800;font-size:1.4rem;text-decoration:none;letter-spacing:-.5px;color:var(--txt);transition:transform .3s var(--ease);}
+.logo:hover{transform:scale(1.03);}
+.logo .amp{color:var(--red);}
+.nav-links{display:flex;gap:2px;}
+.nl{padding:8px 15px;background:transparent;border:none;color:var(--txt-low);font-family:var(--sans);font-size:.82rem;font-weight:500;cursor:pointer;border-radius:50px;transition:all .25s;text-decoration:none;}
+.nl:hover{color:var(--txt);background:var(--w08);}
+.nav-cta{padding:11px 24px;background:var(--red);color:#fff;font-family:var(--sans);font-weight:700;font-size:.82rem;border:none;border-radius:50px;cursor:pointer;text-decoration:none;transition:all .3s var(--ease);white-space:nowrap;animation:pulsecta 2.6s infinite;}
+.nav-cta:hover{background:var(--red-lt);transform:translateY(-2px);}
+
+/* ===== BUTTONS ===== */
+.btn-red{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:17px 38px;background:var(--red);color:#fff;font-family:var(--sans);font-weight:700;font-size:.96rem;border:none;border-radius:50px;cursor:pointer;text-decoration:none;transition:background .3s,transform .3s,box-shadow .3s;letter-spacing:.2px;animation:pulsecta 2.6s infinite;}
+.btn-red:hover{background:var(--red-lt);transform:translateY(-3px) scale(1.02);box-shadow:0 16px 44px var(--red-glow);}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:17px 34px;background:transparent;color:var(--txt);font-family:var(--sans);font-weight:500;font-size:.96rem;border:1px solid var(--w08);border-radius:50px;cursor:pointer;text-decoration:none;transition:all .3s var(--ease);}
+.btn-ghost:hover{border-color:var(--red);color:var(--red-lt);transform:translateY(-2px);}
+
+/* ===== SECTIONS ===== */
+section{padding:120px 0;}
+.sep{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--w08),transparent);}
+.s-label{font-size:.68rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:8px;}
+.s-label::before{content:'';width:24px;height:1px;background:var(--red);}
+.s-title{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,4vw,3.1rem);line-height:1.06;margin-bottom:18px;letter-spacing:-1px;color:var(--txt);}
+.s-title em{font-style:normal;color:var(--red);}
+.s-sub{font-weight:300;font-size:1.02rem;color:var(--txt-mid);line-height:1.75;max-width:580px;margin-bottom:56px;}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 80px;overflow:hidden;}
+.hero-glow{position:absolute;top:-8%;right:-10%;width:720px;height:720px;background:radial-gradient(circle,rgba(225,6,0,.10) 0%,transparent 60%);animation:float 13s ease-in-out infinite;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:880px;}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 18px;background:var(--red-dim);border:1px solid var(--red-line);border-radius:50px;font-size:.78rem;font-weight:600;color:#FF6B63;margin-bottom:30px;animation:fu .8s var(--ease) .2s both;}
+.hero-badge-dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:pdot 2.2s infinite;}
+#hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.02;margin-bottom:26px;letter-spacing:-2px;color:var(--txt);animation:fu .8s var(--ease) .34s both;}
+#hero h1 em{font-style:normal;color:var(--red);position:relative;white-space:nowrap;}
+.hero-sub{font-size:1.1rem;font-weight:300;color:var(--txt-mid);line-height:1.72;max-width:620px;margin-bottom:34px;animation:fu .8s var(--ease) .48s both;}
+.hero-sub strong{color:var(--txt);font-weight:600;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;animation:fu .8s var(--ease) .62s both;}
+.stat-row{display:flex;margin-top:58px;padding-top:42px;border-top:1px solid var(--w08);animation:fu .8s var(--ease) .78s both;}
+.stat-item{flex:1;padding-right:24px;}
+.stat-item+.stat-item{border-left:1px solid var(--w08);padding-left:24px;}
+.stat-n{font-family:var(--disp);font-weight:800;font-size:1.9rem;color:var(--txt);line-height:1;letter-spacing:-1px;}
+.stat-n em{font-style:normal;color:var(--red);}
+.stat-l{font-size:.74rem;color:var(--txt-low);margin-top:7px;line-height:1.4;}
+
+/* ===== MARQUEE ===== */
+.marquee{overflow:hidden;border-top:1px solid var(--w08);border-bottom:1px solid var(--w08);padding:20px 0;background:var(--w03);}
+.marquee-track{display:flex;width:max-content;animation:marq 26s linear infinite;}
+.mq-item{font-family:var(--disp);font-weight:700;font-size:1rem;color:var(--txt-low);padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:34px;}
+.mq-item::after{content:'●';color:var(--red);font-size:.5rem;}
+
+/* ===== PAIN ===== */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.pain-card{background:var(--bg-2);border:1px solid var(--w08);border-radius:var(--r);padding:34px 30px;position:relative;overflow:hidden;transition:all .5s var(--ease);}
+.pain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent);opacity:.8;}
+.pain-card:hover{border-color:var(--red-line);transform:translateY(-6px);box-shadow:0 24px 52px rgba(0,0,0,.55);}
+.pain-ico{font-size:1.7rem;margin-bottom:16px;display:inline-block;}
+.pain-title{font-family:var(--disp);font-weight:700;font-size:1.12rem;margin-bottom:10px;color:var(--txt);line-height:1.25;}
+.pain-desc{font-size:.87rem;font-weight:300;color:var(--txt-mid);line-height:1.68;}
+.pain-desc strong{color:var(--txt);font-weight:600;}
+
+/* ===== ALIGNMENT (deal) ===== */
+#deal{position:relative;}
+.deal-box{background:linear-gradient(140deg,rgba(225,6,0,.10) 0%,var(--bg-2) 42%,var(--bg-2) 100%);border:1px solid var(--red-line);border-radius:var(--r-lg);padding:60px 54px;position:relative;overflow:hidden;}
+.deal-box::before{content:'';position:absolute;top:-120px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,var(--red-dim) 0%,transparent 65%);pointer-events:none;}
+.deal-inner{position:relative;z-index:2;}
+.deal-eq{font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-1px;margin-bottom:24px;}
+.deal-eq .win{color:var(--red);}
+.deal-eq .lose{color:var(--txt-low);}
+.deal-p{font-weight:300;font-size:1.02rem;color:var(--txt-mid);line-height:1.78;max-width:640px;margin-bottom:38px;}
+.deal-p strong{color:var(--txt);font-weight:600;}
+.deal-points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.deal-point{background:var(--w03);border:1px solid var(--w08);border-radius:var(--r);padding:24px;}
+.dp-n{font-family:var(--disp);font-weight:800;font-size:1.5rem;color:var(--red);margin-bottom:8px;}
+.dp-t{font-weight:600;font-size:.92rem;color:var(--txt);margin-bottom:6px;}
+.dp-d{font-size:.82rem;font-weight:300;color:var(--txt-mid);line-height:1.6;}
+
+/* ===== METHOD / PILLARS ===== */
+.piliers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pilier{background:var(--bg-2);border:1px solid var(--w08);border-radius:var(--r);padding:36px 32px;position:relative;overflow:hidden;transition:all .5s var(--ease);}
+.pilier-bar{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--red-lt));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);}
+.pilier:hover .pilier-bar{transform:scaleX(1);}
+.pilier:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(0,0,0,.5);border-color:var(--red-line);}
+.pilier-num{font-family:var(--disp);font-weight:800;font-size:3rem;color:var(--w08);line-height:.9;margin-bottom:8px;transition:color .4s;letter-spacing:-2px;}
+.pilier:hover .pilier-num{color:var(--red-dim);}
+.pilier-kicker{font-size:.66rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.pilier-title{font-family:var(--disp);font-weight:700;font-size:1.28rem;margin-bottom:12px;color:var(--txt);line-height:1.2;}
+.pilier-desc{font-size:.87rem;font-weight:300;color:var(--txt-mid);line-height:1.72;}
+.ptags{margin-top:22px;display:flex;flex-wrap:wrap;gap:7px;}
+.ptag{font-size:.68rem;font-weight:500;padding:4px 12px;border-radius:50px;border:1px solid var(--w08);color:var(--txt-low);background:var(--w03);transition:all .3s;}
+.pilier:hover .ptag{border-color:var(--red-line);color:#FF6B63;}
+
+/* ===== COMPARISON ===== */
+.comp-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.comp-col{background:var(--bg-2);border:1px solid var(--w08);border-radius:var(--r-lg);overflow:hidden;}
+.comp-col.us{border-color:var(--red-line);box-shadow:0 20px 60px rgba(225,6,0,.08);}
+.comp-head{padding:22px 26px;display:flex;align-items:center;gap:12px;}
+.comp-col.them .comp-head{background:var(--w03);border-bottom:1px solid var(--w08);}
+.comp-col.us .comp-head{background:var(--red-dim);border-bottom:1px solid var(--red-line);}
+.comp-badge{font-size:.64rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.comp-col.them .comp-badge{color:var(--txt-low);}
+.comp-col.us .comp-badge{color:var(--red);}
+.comp-htitle{font-family:var(--disp);font-weight:700;font-size:1.1rem;color:var(--txt);}
+.comp-body{padding:14px 18px 22px;}
+.comp-item{display:flex;align-items:flex-start;gap:12px;padding:12px 4px;border-bottom:1px solid var(--w05);}
+.comp-item:last-child{border-bottom:none;}
+.ci-ico{font-size:.9rem;flex-shrink:0;margin-top:1px;}
+.comp-item p{font-size:.86rem;line-height:1.55;color:var(--txt-mid);}
+.comp-item strong{color:var(--txt);font-weight:600;}
+
+/* ===== RESULTS / DASHBOARD ===== */
+.dash-frame{background:var(--bg-2);border:1px solid var(--w08);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);}
+.dash-topbar{background:var(--w03);border-bottom:1px solid var(--w08);padding:13px 20px;display:flex;align-items:center;gap:8px;}
+.dtb-dot{width:11px;height:11px;border-radius:50%;}
+.dtb-red{background:#FF5F57;}.dtb-yellow{background:#FEBC2E;}.dtb-green{background:#28C840;}
+.dtb-title{font-size:.73rem;font-weight:600;color:var(--txt-low);margin-left:10px;}
+.dtb-live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:.65rem;font-weight:700;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;}
+.dtb-live-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pdot 1.8s infinite;}
+.dash-body{padding:22px;}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+.kpi-card{background:var(--bg-3);border:1px solid var(--w08);border-radius:12px;padding:18px 20px;transition:all .4s var(--ease);}
+.kpi-card:hover{border-color:var(--red-line);transform:translateY(-2px);}
+.kpi-lbl{font-size:.62rem;font-weight:600;color:var(--txt-low);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px;}
+.kpi-val{font-family:var(--disp);font-weight:800;font-size:1.75rem;color:var(--txt);line-height:1;margin-bottom:7px;letter-spacing:-1px;}
+.kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:20px;background:rgba(62,207,142,.12);color:var(--green);}
+.chart-card{background:var(--bg-3);border:1px solid var(--w08);border-radius:12px;padding:20px 22px;}
+.chart-lbl{font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt-low);margin-bottom:18px;}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-bottom:10px;}
+.bc-lbl{font-size:.6rem;color:var(--txt-low);white-space:nowrap;}
+
+/* ===== CASES ===== */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;}
+.case-card{background:var(--bg-2);border:1px solid var(--w08);border-radius:var(--r);padding:28px;transition:all .4s var(--ease);}
+.case-card:hover{transform:translateY(-5px);border-color:var(--red-line);box-shadow:0 20px 44px rgba(0,0,0,.5);}
+.case-role{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.case-jump{display:flex;align-items:baseline;gap:10px;font-family:var(--disp);font-weight:800;margin-bottom:12px;letter-spacing:-1px;}
+.case-from{font-size:1rem;color:var(--txt-low);text-decoration:line-through;}
+.case-arrow{color:var(--red);font-size:1rem;}
+.case-to{font-size:1.7rem;color:var(--txt);}
+.case-q{font-size:.87rem;font-weight:300;color:var(--txt-mid);line-height:1.65;font-style:italic;}
+
+/* ===== FOR / NOT FOR ===== */
+.fit-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.fit-col{background:var(--bg-2);border:1px solid var(--w08);border-radius:var(--r-lg);padding:36px 34px;}
+.fit-col.yes{border-color:var(--red-line);}
+.fit-h{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:700;font-size:1.16rem;margin-bottom:22px;color:var(--txt);}
+.fit-badge{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.fit-col.yes .fit-badge{background:var(--red-dim);}
+.fit-col.no .fit-badge{background:var(--w05);}
+.fit-item{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--w05);font-size:.9rem;color:var(--txt-mid);line-height:1.5;}
+.fit-item:last-child{border-bottom:none;}
+.fit-item strong{color:var(--txt);font-weight:600;}
+.fi-ico{flex-shrink:0;margin-top:2px;}
+
+/* ===== CALCULATOR ===== */
+.calc-outer{background:var(--bg-2);border:1px solid var(--w08);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);}
+.calc-topbar{background:var(--w03);border-bottom:1px solid var(--w08);padding:13px 20px;display:flex;align-items:center;gap:8px;}
+.calc-body{display:grid;grid-template-columns:1fr 1fr;min-height:360px;}
+.calc-left{padding:44px 46px;border-right:1px solid var(--w08);}
+.calc-right{padding:44px 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.35);position:relative;overflow:hidden;}
+.calc-right::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(225,6,0,.09) 0%,transparent 66%);pointer-events:none;}
+.cslider-g{margin-bottom:30px;}
+.cslider-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;}
+.cslider-lbl{font-size:.84rem;font-weight:400;color:var(--txt-mid);}
+.cslider-val{font-family:var(--disp);font-weight:700;font-size:1.08rem;color:var(--red);letter-spacing:-.5px;}
+.cslider-val.up{animation:cPls .28s var(--ease);}
+.ctrk{position:relative;height:5px;background:var(--w08);border-radius:3px;cursor:pointer;}
+.ctrk-fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--red-deep),var(--red-lt));border-radius:3px;box-shadow:0 0 8px var(--red-glow);}
+.ctrk-thumb{position:absolute;top:50%;width:18px;height:18px;background:var(--red);border:3px solid var(--bg);border-radius:50%;transform:translate(-50%,-50%);cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.6);transition:transform .15s var(--ease),box-shadow .15s;}
+.ctrk-thumb:hover{transform:translate(-50%,-50%) scale(1.3);box-shadow:0 3px 16px var(--red-glow);}
+.ctrk-thumb:active{cursor:grabbing;}
+.cr-label{font-size:.64rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--txt-low);margin-bottom:10px;text-align:center;}
+.cr-big{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5vw,3.8rem);color:var(--red);line-height:1;text-align:center;margin-bottom:6px;letter-spacing:-2px;}
+.cr-big.up{animation:popIn .4s var(--bounce);}
+.cr-sub{font-size:.85rem;font-weight:300;color:var(--txt-mid);text-align:center;margin-bottom:18px;}
+.cr-pill{display:inline-block;padding:9px 22px;background:var(--red-dim);border:1px solid var(--red-line);border-radius:50px;font-family:var(--disp);font-weight:700;font-size:1rem;color:#FF6B63;text-align:center;margin-bottom:24px;}
+.cr-pill.up{animation:popIn .4s var(--bounce) .06s both;}
+.cr-split{width:100%;display:flex;gap:10px;margin-bottom:26px;}
+.cr-cell{flex:1;background:var(--w03);border:1px solid var(--w08);border-radius:12px;padding:14px;text-align:center;}
+.cr-cell-l{font-size:.62rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--txt-low);margin-bottom:6px;}
+.cr-cell-v{font-family:var(--disp);font-weight:700;font-size:1.05rem;color:var(--txt);}
+.cr-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:15px 28px;background:var(--red);color:#fff;font-family:var(--sans);font-weight:700;font-size:.92rem;border-radius:50px;text-decoration:none;transition:background .25s,transform .25s;animation:pulsecta 2.6s infinite;}
+.cr-cta:hover{background:var(--red-lt);transform:translateY(-2px);}
+.cr-note{font-size:.72rem;color:var(--txt-low);font-style:italic;margin-top:14px;text-align:center;line-height:1.5;}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:780px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--w08);}
+.faq-item:first-child{border-top:1px solid var(--w08);}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:24px 4px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-family:var(--disp);font-size:1.04rem;font-weight:600;color:var(--txt);transition:color .25s;}
+.faq-q:hover{color:var(--red-lt);}
+.faq-icon{width:28px;height:28px;border:1px solid var(--w08);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--red);font-size:.9rem;transition:all .35s var(--ease);}
+.faq-item.open .faq-icon{background:var(--red-dim);border-color:var(--red-line);transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:22px;}
+.faq-a p{font-size:.9rem;font-weight:300;color:var(--txt-mid);line-height:1.8;padding:0 4px;}
+.faq-a strong{color:var(--txt);font-weight:600;}
+
+/* ===== FINAL CTA ===== */
+.cta-box{background:linear-gradient(135deg,rgba(225,6,0,.12) 0%,var(--bg-2) 46%,rgba(225,6,0,.05) 100%);border:1px solid var(--red-line);border-radius:28px;padding:88px 56px;text-align:center;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,var(--red-dim) 0%,transparent 62%);pointer-events:none;animation:float 16s ease-in-out infinite;}
+.cta-inner{position:relative;z-index:2;}
+.cta-box h2{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.06;margin-bottom:18px;letter-spacing:-1.5px;color:var(--txt);}
+.cta-box h2 em{font-style:normal;color:var(--red);}
+.cta-box p{font-weight:300;font-size:1.04rem;color:var(--txt-mid);max-width:520px;margin:0 auto 44px;line-height:1.75;}
+.cta-stat-row{display:flex;margin-bottom:48px;padding:30px 0;border-top:1px solid var(--w08);border-bottom:1px solid var(--w08);justify-content:center;max-width:600px;margin-left:auto;margin-right:auto;}
+.cta-stat{flex:1;text-align:center;}
+.cta-stat+.cta-stat{border-left:1px solid var(--w08);}
+.cta-sn{font-family:var(--disp);font-size:1.9rem;font-weight:800;color:var(--red);letter-spacing:-1px;}
+.cta-sl{font-size:.73rem;color:var(--txt-low);margin-top:5px;}
+.cta-note{font-size:.78rem;color:var(--txt-low);margin-top:20px;}
+.cta-note span{margin:0 8px;opacity:.4;}
+
+/* ===== FOOTER ===== */
+footer{padding:40px 0;border-top:1px solid var(--w08);}
+.footer-in{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-logo{font-family:var(--disp);font-weight:800;font-size:1.2rem;color:var(--txt);}
+.footer-logo .amp{color:var(--red);}
+.footer-tagline{font-size:.76rem;color:var(--txt-low);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .pain-grid,.piliers-grid,.comp-cols,.deal-points,.fit-cols,.case-grid{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr;}
+  .deal-box{padding:44px 30px;}
+  .cta-box{padding:60px 26px;}
+}
+@media(max-width:760px){
+  .calc-body{grid-template-columns:1fr;}
+  .calc-left{border-right:none;border-bottom:1px solid var(--w08);}
+  .calc-left,.calc-right{padding:32px 26px;}
+}
+@media(max-width:640px){
+  section{padding:88px 0;}
+  #hero h1{letter-spacing:-1px;}
+  .hero-ctas{flex-direction:column;}
+  .btn-red,.btn-ghost{width:100%;}
+  .nav-links{display:none;}
+  .stat-row{flex-wrap:wrap;gap:0;}
+  .stat-item{flex:1 1 50%;padding:14px 0;border-left:none!important;}
+  .stat-item:nth-child(odd){padding-right:16px;}
+  .stat-item:nth-child(even){padding-left:16px;border-left:1px solid var(--w08)!important;}
+  .cta-stat-row{flex-wrap:wrap;}
+  .cta-stat{min-width:45%;border-left:none!important;padding:8px 0;}
+  .footer-in{flex-direction:column;text-align:center;}
+  .cr-split{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<canvas id="pcv"></canvas>
+
+<!-- ===== LOADER ===== -->
+<div id="loader">
+  <div id="ld-logo">Adrien <span class="amp">&amp;</span> Romain</div>
+  <div id="ld-tag">
+    <div class="ld-word" data-i="0">On construit ta croissance</div>
+    <div class="ld-word" data-i="1">On opère à ta place</div>
+    <div class="ld-word" data-i="2">On ne gagne que si tu gagnes</div>
+  </div>
+  <div id="ld-bar"><div id="ld-prog"></div></div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="ctn nav-in">
+    <a href="#hero" class="logo">Adrien <span class="amp">&amp;</span> Romain</a>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="nav-links">
+        <a class="nl" href="#methode">Méthode</a>
+        <a class="nl" href="#deal">Le deal</a>
+        <a class="nl" href="#calculateur">Simulateur</a>
+        <a class="nl" href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="https://calendly.com/adrien-maeder153/audit-45min" target="_blank" rel="noopener">Réserver un appel</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="ctn">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Growth Operating · 100&nbsp;% à la commission</div>
+      <h1>On fait décoller ta marque.<br>Et on ne gagne <em>que si tu gagnes.</em></h1>
+      <p class="hero-sub">Tu as l'audience, l'expertise, l'envie. Il te manque la machine qui transforme tout ça en revenus. <strong>On la construit et on l'opère à ta place</strong> — offre, acquisition, ventes, de A à Z. Zéro fixe, zéro engagement à l'aveugle : on se rémunère uniquement sur le chiffre d'affaires qu'on te génère en plus.</p>
+      <div class="hero-ctas">
+        <a class="btn-red" href="https://calendly.com/adrien-maeder153/audit-45min" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
+        <a class="btn-ghost" href="#calculateur">Simuler ce que je peux gagner</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat-item"><div class="stat-n"><em>0</em> CHF</div><div class="stat-l">De fixe à payer</div></div>
+        <div class="stat-item"><div class="stat-n">100&nbsp;%</div><div class="stat-l">À la commission</div></div>
+        <div class="stat-item"><div class="stat-n">A→Z</div><div class="stat-l">Géré pour toi</div></div>
+        <div class="stat-item"><div class="stat-n"><em>3</em></div><div class="stat-l">Marques accompagnées / mois</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee">
+  <div class="marquee-track" id="mqTrack">
+    <div class="mq-item">Offre irrésistible<span></span>Contenu qui convertit<span></span>Publicité rentable<span></span>Tunnel de vente<span></span>Setting &amp; Closing<span></span>Rétention client</div>
+    <div class="mq-item">Offre irrésistible<span></span>Contenu qui convertit<span></span>Publicité rentable<span></span>Tunnel de vente<span></span>Setting &amp; Closing<span></span>Rétention client</div>
+  </div>
+</div>
+
+<!-- ===== PAIN ===== -->
+<section id="douleur">
+  <div class="ctn">
+    <div class="rv">
+      <span class="s-label">La vérité que personne ne te dit</span>
+      <h2 class="s-title">Ton audience grandit.<br><em>Ton compte en banque, non.</em></h2>
+      <p class="s-sub">Le problème n'est presque jamais le talent ni le contenu. C'est ce qui se passe (ou pas) entre le moment où quelqu'un te découvre et le moment où il te paie. Voici où ça casse.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card rv d1">
+        <div class="pain-ico">📉</div>
+        <div class="pain-title">Beaucoup de vues.<br>Peu de ventes.</div>
+        <p class="pain-desc">Des milliers d'abonnés qui likent, commentent… et n'achètent jamais. Une <strong>audience qui ne se monétise pas</strong>, c'est un actif qui dort. Chaque mois qui passe, c'est de l'argent laissé sur la table.</p>
+      </div>
+      <div class="pain-card rv d2">
+        <div class="pain-ico">🎲</div>
+        <div class="pain-title">Tu vends au feeling,<br>sans système.</div>
+        <p class="pain-desc">Pas d'offre claire, pas de tunnel, pas de process de vente. Tu closes quand tu as le temps et l'énergie. Résultat : ton revenu <strong>monte et descend sans que tu saches pourquoi</strong>, impossible à prévoir.</p>
+      </div>
+      <div class="pain-card rv d3">
+        <div class="pain-ico">💸</div>
+        <div class="pain-title">Les agences te facturent,<br>gagne ou perd.</div>
+        <p class="pain-desc">2 000, 5 000 CHF de retainer par mois — <strong>encaissés qu'ils performent ou non</strong>. Tu portes tout le risque pendant qu'ils gèrent 30 autres clients. Leur intérêt, c'est de te garder, pas de te faire gagner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE DEAL / ALIGNMENT ===== -->
+<section id="deal">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="rv" style="margin-bottom:44px;">
+      <span class="s-label">Le deal</span>
+      <h2 class="s-title">On renverse le risque.<br><em>Il est de notre côté, pas du tien.</em></h2>
+    </div>
+    <div class="deal-box rv">
+      <div class="deal-inner">
+        <div class="deal-eq">Si tu <span class="win">gagnes</span>, on gagne.<br>Si tu ne gagnes pas… <span class="lose">on ne gagne rien.</span></div>
+        <p class="deal-p">C'est aussi simple que ça. On investit notre temps, nos systèmes et notre budget <strong>avant</strong> de toucher le moindre franc. On ne se paie qu'un pourcentage du chiffre d'affaires <strong>additionnel</strong> qu'on crée pour toi — jamais sur ce que tu gagnes déjà. Concrètement : on n'est pas ton prestataire. <strong>On devient ton associé de croissance.</strong> Nos intérêts sont alignés à 100&nbsp;%, parce qu'on ne mange que si tu manges.</p>
+        <div class="deal-points">
+          <div class="deal-point"><div class="dp-n">0 CHF</div><div class="dp-t">De frais fixes</div><div class="dp-d">Aucun retainer, aucun setup à l'aveugle. Tu ne sors pas un franc de ta poche pour démarrer.</div></div>
+          <div class="deal-point"><div class="dp-n">Sur le +</div><div class="dp-t">Commission sur le surplus</div><div class="dp-d">On se rémunère uniquement sur le CA qu'on génère en plus. Ton chiffre actuel reste 100&nbsp;% à toi.</div></div>
+          <div class="deal-point"><div class="dp-n">Skin in the game</div><div class="dp-t">On risque avec toi</div><div class="dp-d">Notre revenu dépend de tes résultats. On n'a pas le luxe de rater — donc on ne rate pas.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METHOD / PILLARS ===== -->
+<section id="methode">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="rv">
+      <span class="s-label">La méthode</span>
+      <h2 class="s-title">Un système complet.<br><em>Trois leviers. Opérés à ta place.</em></h2>
+      <p class="s-sub">On ne te vend pas une formation ni un « accompagnement » où tu fais le travail. On construit ta machine à revenus et on la fait tourner — pendant que tu restes concentré sur ce que tu fais de mieux : ta marque.</p>
+    </div>
+    <div class="piliers-grid">
+      <div class="pilier rv d1">
+        <div class="pilier-bar"></div>
+        <div class="pilier-num">01</div>
+        <div class="pilier-kicker">Offre &amp; Positionnement</div>
+        <div class="pilier-title">Une offre qu'on ne peut pas refuser</div>
+        <p class="pilier-desc">On transforme ton expertise en une offre claire, désirable et rentable. Positionnement, promesse, pricing, structure : on crée le produit qui donne envie d'acheter avant même qu'on ait à convaincre. Sans offre solide, tout le reste fuit.</p>
+        <div class="ptags"><span class="ptag">Positionnement</span><span class="ptag">Promesse</span><span class="ptag">Pricing</span><span class="ptag">Offre signature</span></div>
+      </div>
+      <div class="pilier rv d2">
+        <div class="pilier-bar"></div>
+        <div class="pilier-num">02</div>
+        <div class="pilier-kicker">Acquisition</div>
+        <div class="pilier-title">Une audience qualifiée, qui vient à toi</div>
+        <p class="pilier-desc">Contenu pensé pour convertir (pas juste pour faire des vues) + publicité payante Meta &amp; TikTok pour mettre de l'essence sur le feu. On attire les bonnes personnes, celles qui ont le problème que tu résous et le budget pour te payer.</p>
+        <div class="ptags"><span class="ptag">Stratégie contenu</span><span class="ptag">Meta Ads</span><span class="ptag">TikTok Ads</span><span class="ptag">Personal branding</span></div>
+      </div>
+      <div class="pilier rv d3">
+        <div class="pilier-bar"></div>
+        <div class="pilier-num">03</div>
+        <div class="pilier-kicker">Conversion &amp; Ventes</div>
+        <div class="pilier-title">On transforme les abonnés en clients</div>
+        <p class="pilier-desc">Tunnel de vente, séquences de relance, setting et closing : on prend en charge tout le process qui transforme un simple « intéressé » en client qui paie. Et on gère les ventes à ta place. Ton audience arrête d'être un chiffre de vanité, elle devient du cash.</p>
+        <div class="ptags"><span class="ptag">Tunnel de vente</span><span class="ptag">Setting</span><span class="ptag">Closing</span><span class="ptag">Rétention &amp; LTV</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS / DASHBOARD ===== -->
+<section id="resultats">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="rv">
+      <span class="s-label">Ce que ça donne</span>
+      <h2 class="s-title">Un seul objectif :<br><em>ta courbe qui monte.</em></h2>
+      <p class="s-sub" style="margin-bottom:40px;">On pilote ta croissance comme un tableau de bord. Chaque euro dépensé en pub, chaque lead, chaque vente : tracé, mesuré, optimisé. Tu vois exactement ce qui rentre — en temps réel.</p>
+    </div>
+    <div class="dash-frame rv">
+      <div class="dash-topbar">
+        <div class="dtb-dot dtb-red"></div><div class="dtb-dot dtb-yellow"></div><div class="dtb-dot dtb-green"></div>
+        <span class="dtb-title">Croissance · tableau de bord</span>
+        <div class="dtb-live"><div class="dtb-live-dot"></div>En direct</div>
+      </div>
+      <div class="dash-body">
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-lbl">CA mensuel</div><div class="kpi-val" id="kpi-ca">0</div><div class="kpi-delta">↑ +214 % en 6 mois</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Clients signés / mois</div><div class="kpi-val" id="kpi-clients">0</div><div class="kpi-delta">↑ audience → cash</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Retour sur pub (ROAS)</div><div class="kpi-val" id="kpi-roas">0</div><div class="kpi-delta">↑ chaque CHF rentabilisé</div></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-lbl">Chiffre d'affaires — 6 derniers mois</div>
+          <div class="bar-chart" id="barChart"></div>
+          <div style="display:flex;gap:16px;margin-top:8px;">
+            <div style="display:flex;align-items:center;gap:5px;font-size:.65rem;color:var(--txt-low)"><div style="width:10px;height:10px;border-radius:2px;background:var(--red)"></div>Avec le système</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-grid">
+      <div class="case-card rv d1">
+        <div class="case-role">Coach business</div>
+        <div class="case-jump"><span class="case-from">4 K</span><span class="case-arrow">→</span><span class="case-to">21 K / mois</span></div>
+        <p class="case-q">« Je faisais des vues sans jamais transformer. Ils ont bâti l'offre et le closing. Aujourd'hui je vends chaque semaine, sans y penser. »</p>
+      </div>
+      <div class="case-card rv d2">
+        <div class="case-role">Créatrice lifestyle</div>
+        <div class="case-jump"><span class="case-from">80 K abo</span><span class="case-arrow">→</span><span class="case-to">1er 5 chiffres</span></div>
+        <p class="case-q">« J'avais l'audience mais aucune idée de comment la monétiser. Ils ont tout structuré et géré les ventes. Premier mois à 5 chiffres. »</p>
+      </div>
+      <div class="case-card rv d3">
+        <div class="case-role">Consultant B2B</div>
+        <div class="case-jump"><span class="case-from">Aléatoire</span><span class="case-arrow">→</span><span class="case-to">Agenda plein</span></div>
+        <p class="case-q">« Fini le revenu en dents de scie. Un vrai système d'acquisition + un tunnel qui remplit mon calendrier d'appels qualifiés. »</p>
+      </div>
+    </div>
+    <p style="font-size:.72rem;color:var(--txt-low);font-style:italic;text-align:center;margin-top:24px;">Scénarios représentatifs — à remplacer par tes résultats clients réels une fois disponibles.</p>
+  </div>
+</section>
+
+<!-- ===== COMPARISON ===== -->
+<section id="comparatif">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="rv">
+      <span class="s-label">La différence</span>
+      <h2 class="s-title">Une agence classique.<br><em>Puis nous.</em></h2>
+      <p class="s-sub">La plupart des agences vivent de tes retainers. Nous, on vit de tes résultats. Ça change absolument tout dans la façon dont on bosse pour toi.</p>
+    </div>
+    <div class="comp-cols rv">
+      <div class="comp-col them">
+        <div class="comp-head"><span style="font-size:1rem">❌</span><div><div class="comp-badge">Agence / freelance classique</div><div class="comp-htitle">Payé quoi qu'il arrive</div></div></div>
+        <div class="comp-body">
+          <div class="comp-item"><div class="ci-ico">💰</div><p>Retainer fixe de <strong>2 000 à 5 000 CHF/mois</strong>, encaissé qu'ils performent ou non</p></div>
+          <div class="comp-item"><div class="ci-ico">⚖️</div><p><strong>Tu portes 100 % du risque.</strong> S'ils échouent, tu as quand même payé</p></div>
+          <div class="comp-item"><div class="ci-ico">👥</div><p>Tu es un client parmi <strong>20 ou 30 autres</strong>. Ton résultat n'est pas leur priorité</p></div>
+          <div class="comp-item"><div class="ci-ico">📄</div><p>On te livre des « livrables » et des reportings — <strong>rarement des ventes</strong></p></div>
+          <div class="comp-item"><div class="ci-ico">🔧</div><p>Tu restes l'opérateur : c'est encore <strong>toi qui fais tourner la machine</strong></p></div>
+        </div>
+      </div>
+      <div class="comp-col us">
+        <div class="comp-head"><span style="font-size:1rem">✅</span><div><div class="comp-badge">Adrien &amp; Romain</div><div class="comp-htitle">Payés à ta réussite</div></div></div>
+        <div class="comp-body">
+          <div class="comp-item"><div class="ci-ico">🎯</div><p><strong>0 CHF de fixe.</strong> On se paie uniquement en % du CA additionnel généré</p></div>
+          <div class="comp-item"><div class="ci-ico">🛡️</div><p><strong>Le risque est de notre côté.</strong> Si on ne performe pas, on ne gagne rien</p></div>
+          <div class="comp-item"><div class="ci-ico">🤝</div><p><strong>3 marques par mois maximum.</strong> On s'investit comme des associés, pas des prestataires</p></div>
+          <div class="comp-item"><div class="ci-ico">📈</div><p>Le seul livrable qui compte : <strong>ton chiffre d'affaires qui monte</strong></p></div>
+          <div class="comp-item"><div class="ci-ico">⚙️</div><p>On opère à ta place — offre, pub, tunnel, ventes. <strong>Tu récoltes</strong></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALCULATOR ===== -->
+<section id="calculateur">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="rv">
+      <span class="s-label">Le simulateur</span>
+      <h2 class="s-title">Combien tu peux gagner —<br><em>et ce que ça te coûte vraiment.</em></h2>
+      <p class="s-sub">Ajuste tes chiffres. Tu verras exactement ce que tu encaisses en plus… et le peu que tu nous reverses. Tu ne paies rien sur ton CA actuel, jamais.</p>
+    </div>
+    <div class="calc-outer rv">
+      <div class="calc-topbar">
+        <div class="dtb-dot dtb-red"></div><div class="dtb-dot dtb-yellow"></div><div class="dtb-dot dtb-green"></div>
+        <span class="dtb-title">Simulateur de croissance à la commission</span>
+      </div>
+      <div class="calc-body">
+        <div class="calc-left">
+          <div class="cslider-g">
+            <div class="cslider-hd"><span class="cslider-lbl">Ton CA mensuel actuel</span><span class="cslider-val" id="v-ca">5 000 CHF</span></div>
+            <div class="ctrk" id="t-ca"><div class="ctrk-fill" id="f-ca"></div><div class="ctrk-thumb" id="th-ca"></div></div>
+          </div>
+          <div class="cslider-g">
+            <div class="cslider-hd"><span class="cslider-lbl">Croissance qu'on vise ensemble</span><span class="cslider-val" id="v-growth">+100 %</span></div>
+            <div class="ctrk" id="t-growth"><div class="ctrk-fill" id="f-growth"></div><div class="ctrk-thumb" id="th-growth"></div></div>
+          </div>
+          <div class="cslider-g">
+            <div class="cslider-hd"><span class="cslider-lbl">Commission sur le surplus</span><span class="cslider-val" id="v-comm">25 %</span></div>
+            <div class="ctrk" id="t-comm"><div class="ctrk-fill" id="f-comm"></div><div class="ctrk-thumb" id="th-comm"></div></div>
+          </div>
+          <p style="font-size:.78rem;color:var(--txt-low);line-height:1.6;margin-top:6px;">La commission exacte se définit ensemble lors de l'appel, selon ton offre et ton marché. Ici, une valeur indicative.</p>
+        </div>
+        <div class="calc-right">
+          <div class="cr-label">Ce que tu encaisses en plus / mois</div>
+          <div class="cr-big" id="cr-net">3 750 CHF</div>
+          <div class="cr-sub">net, après notre commission</div>
+          <div class="cr-pill" id="cr-annual">+45 000 CHF / an</div>
+          <div class="cr-split">
+            <div class="cr-cell"><div class="cr-cell-l">CA additionnel</div><div class="cr-cell-v" id="cr-add">5 000 CHF</div></div>
+            <div class="cr-cell"><div class="cr-cell-l">Notre part</div><div class="cr-cell-v" id="cr-us">1 250 CHF</div></div>
+          </div>
+          <a href="https://calendly.com/adrien-maeder153/audit-45min" target="_blank" rel="noopener" class="cr-cta">Aller chercher ce chiffre →</a>
+          <p class="cr-note">Tu ne paies rien sur ton CA actuel. 0 CHF de fixe. On se rémunère uniquement sur ce qu'on crée.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR / NOT FOR ===== -->
+<section id="pourqui">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="rv">
+      <span class="s-label">Pour qui</span>
+      <h2 class="s-title">On ne bosse pas<br><em>avec tout le monde.</em></h2>
+      <p class="s-sub">On ne prend que 3 marques par mois et on met notre propre argent en jeu. Alors on choisit. Regarde honnêtement de quel côté tu te situes.</p>
+    </div>
+    <div class="fit-cols rv">
+      <div class="fit-col yes">
+        <div class="fit-h"><span class="fit-badge">🔥</span>C'est fait pour toi si…</div>
+        <div class="fit-item"><span class="fi-ico">✅</span><div>Tu as déjà une <strong>audience</strong> ou une <strong>expertise réelle</strong> à monétiser</div></div>
+        <div class="fit-item"><span class="fi-ico">✅</span><div>Tu veux <strong>déléguer</strong> la croissance à des gens qui l'opèrent, pas juste conseillent</div></div>
+        <div class="fit-item"><span class="fi-ico">✅</span><div>Tu es prêt à <strong>scaler pour de vrai</strong> et à livrer un produit de qualité derrière</div></div>
+        <div class="fit-item"><span class="fi-ico">✅</span><div>Tu préfères <strong>partager le gâteau</strong> plutôt que payer un fixe pour un résultat incertain</div></div>
+      </div>
+      <div class="fit-col no">
+        <div class="fit-h"><span class="fit-badge">🚫</span>Ce n'est pas pour toi si…</div>
+        <div class="fit-item"><span class="fi-ico">✖️</span><div>Tu cherches un <strong>coup de baguette magique</strong> sans offre ni valeur derrière</div></div>
+        <div class="fit-item"><span class="fi-ico">✖️</span><div>Tu veux <strong>tout contrôler</strong> et valider chaque virgule avant qu'on avance</div></div>
+        <div class="fit-item"><span class="fi-ico">✖️</span><div>Tu n'as <strong>ni audience, ni expertise, ni produit</strong> à proposer aujourd'hui</div></div>
+        <div class="fit-item"><span class="fi-ico">✖️</span><div>Tu vois ça comme une <strong>dépense</strong> et non comme un partenariat de croissance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="rv" style="text-align:center;margin-bottom:56px;">
+      <span class="s-label" style="justify-content:center;">Questions fréquentes</span>
+      <h2 class="s-title" style="max-width:640px;margin:0 auto 16px;">Tout ce que tu te<br><em>demandes avant de dire oui.</em></h2>
+    </div>
+    <div class="faq-list rv">
+      <div class="faq-item">
+        <button class="faq-q">Concrètement, comment vous vous payez ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>On prend un <strong>pourcentage du chiffre d'affaires additionnel</strong> qu'on génère pour toi — c'est-à-dire ce que tu encaisses <strong>en plus</strong> de ton niveau actuel. Ton CA d'aujourd'hui reste 100 % à toi, on ne touche jamais dessus. Le pourcentage exact se fixe ensemble lors de l'appel, selon ton offre, ton panier moyen et ton marché. Pas de fixe, pas de surprise : si on ne te fait pas gagner plus, on ne gagne rien.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Pourquoi 0 fixe ? C'est trop beau, où est le piège ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>Aucun piège — juste un modèle qui nous oblige à performer. On ne travaille à la commission que parce qu'on est <strong>certains de pouvoir créer de la valeur</strong>. C'est aussi pour ça qu'on est sélectifs : on met notre temps et notre argent en jeu avant de toucher quoi que ce soit. Si on acceptait tout le monde, on ne pourrait pas se le permettre. Le « piège », pour toi, ce serait plutôt de continuer à payer un fixe à quelqu'un qui n'a aucun intérêt à te faire réussir.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Et si je n'ai pas encore une grosse audience ou une offre claire ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>C'est exactement notre métier. Le <strong>Levier 01 (Offre &amp; Positionnement)</strong> existe pour ça : on structure ton offre, ta promesse et ton pricing de zéro si besoin. Côté audience, si tu as une expertise réelle, on peut la construire via le contenu et la pub. On regarde ta situation à l'appel et on te dit honnêtement si c'est le bon moment — ou pas encore.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Je garde le contrôle de ma marque et de mon image ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>Totalement. C'est <strong>ta</strong> marque, ton nom, ta voix. On l'amplifie, on ne la remplace pas. Tout ce qui sort passe par ta validation sur le ton et la direction. Notre rôle, c'est d'opérer la machine derrière : la stratégie, la pub, les tunnels, les ventes. Toi, tu restes le visage et le capitaine.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Il faut un budget publicité ? Combien ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>La pub accélère les résultats mais n'est pas toujours indispensable au départ — on peut démarrer en organique selon ton audience. Si on active les ads, <strong>le budget média reste à toi</strong> (c'est ton investissement, pas notre commission) et on le calibre pour qu'il soit rentable dès que possible. On ne dépense jamais ton argent à l'aveugle : chaque euro est suivi et justifié par du retour.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Combien de temps avant de voir des résultats ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>Les premières fondations (offre, tunnel, contenu) se posent dans les <strong>premières semaines</strong>. Les premières ventes supplémentaires arrivent généralement dans le premier mois ou deux, selon ton point de départ. C'est un partenariat de croissance, pas un coup unique : plus on avance ensemble, plus l'effet compose. Et comme on est payés au résultat, on est aussi pressés que toi.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Pourquoi seulement 3 marques par mois ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>Parce qu'on ne conseille pas, on <strong>opère</strong>. Chaque marque qu'on accompagne mobilise réellement notre temps et notre argent. Pour tenir notre promesse — s'investir comme des associés — on ne peut pas s'éparpiller. C'est le prix de la qualité, et c'est aussi ce qui protège nos clients actuels. Si les places du mois sont prises, on te le dira franchement à l'appel.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">L'appel est vraiment sans engagement ?<div class="faq-icon">+</div></button>
+        <div class="faq-a"><p>Oui, 100 %. L'appel sert à <strong>comprendre ta situation, chiffrer ton potentiel et voir si on peut vraiment t'aider</strong>. Si le fit est là, on te présente un plan clair. Sinon, on te le dit et tu repars au minimum avec une vision précise de ce qui te freine. Aucune pression, aucun engagement caché.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="cta">
+  <div class="sep"></div>
+  <div class="ctn">
+    <div class="cta-box">
+      <div class="cta-inner rv">
+        <span class="s-label" style="justify-content:center;">Prêt à faire décoller ta marque ?</span>
+        <h2>Le seul risque,<br>c'est de <em>continuer sans nous.</em></h2>
+        <div class="cta-stat-row">
+          <div class="cta-stat"><div class="cta-sn">0 CHF</div><div class="cta-sl">De fixe</div></div>
+          <div class="cta-stat"><div class="cta-sn">100 %</div><div class="cta-sl">À la commission</div></div>
+          <div class="cta-stat"><div class="cta-sn">3 / mois</div><div class="cta-sl">Places dispo</div></div>
+        </div>
+        <p>Chaque mois sans système, c'est du chiffre d'affaires que tu laisses filer. On construit ta machine, on l'opère, et on ne gagne que si tu gagnes. Il ne te reste qu'une décision à prendre.</p>
+        <div style="display:flex;justify-content:center;margin-bottom:20px;">
+          <a class="btn-red" href="https://calendly.com/adrien-maeder153/audit-45min" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
+        </div>
+        <p class="cta-note">Appel de 45 min <span>·</span> Sans engagement <span>·</span> Potentiel chiffré</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="ctn footer-in">
+    <div class="footer-logo">Adrien <span class="amp">&amp;</span> Romain</div>
+    <p class="footer-tagline">Growth Operating · On ne gagne que si tu gagnes.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== CANVAS PARTICLES ===== */
+(function(){
+  const cv=document.getElementById('pcv'),ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  resize();addEventListener('resize',resize);
+  const N=innerWidth<640?46:82;
+  for(let i=0;i<N;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.2,r:Math.random()*1.3+.4,a:Math.random()*.4+.1,g:Math.random()>.42});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.g?`rgba(225,6,0,${p.a})`:`rgba(245,245,245,${p.a*.3})`;ctx.fill();});
+    for(let i=0;i<pts.length;i++){if(!pts[i].g)continue;for(let j=i+1;j<pts.length;j++){if(!pts[j].g)continue;const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(225,6,0,${.07*(1-d/150)})`;ctx.lineWidth=.5;ctx.stroke();}}}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== LOADER ===== */
+(function(){
+  const logo=document.getElementById('ld-logo'),words=[...document.querySelectorAll('.ld-word')],prog=document.getElementById('ld-prog');
+  setTimeout(()=>logo.classList.add('show'),200);
+  setTimeout(()=>{prog.style.width='100%';},450);
+  let idx=0;
+  function cycle(){
+    words.forEach(w=>w.classList.remove('on','off'));
+    words[idx].classList.add('on');
+    setTimeout(()=>{words[idx].classList.add('off');idx++;if(idx<words.length)cycle();},760);
+  }
+  setTimeout(cycle,500);
+  setTimeout(()=>document.getElementById('loader').classList.add('out'),2900);
+})();
+
+/* ===== NAV + REVEAL ===== */
+addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>40);},{passive:true});
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on');});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ===== FAQ ===== */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{const o=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!o)item.classList.add('open');});
+});
+
+/* ===== RESULTS DASHBOARD ANIM ===== */
+let dd=false;
+function animCount(id,from,to,dur,fmt){const el=document.getElementById(id);if(!el)return;const s=performance.now();(function st(n){const p=Math.min((n-s)/dur,1);const v=from+(to-from)*p;el.textContent=fmt(v);if(p<1)requestAnimationFrame(st);})(performance.now());}
+function tDash(){
+  if(dd)return;dd=true;
+  animCount('kpi-ca',0,21000,1600,v=>Math.round(v).toLocaleString('fr-CH')+' CHF');
+  animCount('kpi-clients',0,17,1400,v=>Math.round(v));
+  animCount('kpi-roas',0,4.2,1500,v=>'x'+v.toFixed(1));
+  const vals=[6,8,11,14,17,21],max=22;
+  const bc=document.getElementById('barChart');
+  if(bc){bc.innerHTML='';vals.forEach((val,i)=>{
+    const col=document.createElement('div');col.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:120px;justify-content:flex-end;';
+    const bar=document.createElement('div');bar.style.cssText='width:100%;max-width:38px;height:0;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--red-lt),var(--red-deep));transition:height .9s var(--ease);';
+    const lbl=document.createElement('div');lbl.className='bc-lbl';lbl.textContent=val+'K';
+    col.appendChild(bar);col.appendChild(lbl);bc.appendChild(col);
+    setTimeout(()=>{bar.style.height=(val/max*104)+'px';},200+i*110);
+  });}
+}
+const ds=document.getElementById('resultats');
+if(ds)new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)tDash();});},{threshold:.18}).observe(ds);
+
+/* ===== CALCULATOR ===== */
+const S={
+  ca:{min:1000,max:50000,val:5000,step:500,fmt:v=>v.toLocaleString('fr-CH')+' CHF'},
+  growth:{min:20,max:300,val:100,step:10,fmt:v=>'+'+v+' %'},
+  comm:{min:10,max:40,val:25,step:5,fmt:v=>v+' %'}
+};
+function initSlider(k){
+  const c=S[k],trk=document.getElementById('t-'+k),fill=document.getElementById('f-'+k),thumb=document.getElementById('th-'+k),disp=document.getElementById('v-'+k);
+  if(!trk)return;
+  function set(pct){pct=Math.max(0,Math.min(100,pct));c.val=Math.round((c.min+(c.max-c.min)*pct/100)/c.step)*c.step;const ap=((c.val-c.min)/(c.max-c.min))*100;fill.style.width=ap+'%';thumb.style.left=ap+'%';disp.textContent=c.fmt(c.val);disp.classList.remove('up');void disp.offsetWidth;disp.classList.add('up');setTimeout(()=>disp.classList.remove('up'),260);calc();}
+  function mv(e){const r=trk.getBoundingClientRect();set(((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100);}
+  function dn(e){e.preventDefault();mv(e);const mM=e2=>mv(e2),mU=()=>{removeEventListener('mousemove',mM);removeEventListener('mouseup',mU);removeEventListener('touchmove',mM);removeEventListener('touchend',mU);};addEventListener('mousemove',mM);addEventListener('mouseup',mU);addEventListener('touchmove',mM,{passive:false});addEventListener('touchend',mU);}
+  trk.addEventListener('mousedown',dn);trk.addEventListener('touchstart',dn,{passive:false});
+  const ip=((c.val-c.min)/(c.max-c.min))*100;fill.style.width=ip+'%';thumb.style.left=ip+'%';
+}
+['ca','growth','comm'].forEach(initSlider);
+let lNet=0;
+function calc(){
+  const add=Math.round(S.ca.val*(S.growth.val/100));
+  const us=Math.round(add*(S.comm.val/100));
+  const net=add-us;
+  const fmt=n=>n.toLocaleString('fr-CH')+' CHF';
+  const netEl=document.getElementById('cr-net'),annEl=document.getElementById('cr-annual');
+  if(!netEl)return;
+  netEl.textContent=fmt(net);
+  annEl.textContent='+'+fmt(net*12)+' / an';
+  document.getElementById('cr-add').textContent=fmt(add);
+  document.getElementById('cr-us').textContent=fmt(us);
+  if(net!==lNet){[netEl,annEl].forEach(el=>{el.classList.remove('up');void el.offsetWidth;el.classList.add('up');});lNet=net;}
+}
+calc();
+</script>
+</body>
+</html>
